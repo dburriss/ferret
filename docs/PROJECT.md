@@ -96,9 +96,9 @@ Opt-in, via a mode flag (`--lex`, `--sem` and `--hybrid`) on the default command
 
 ### Semantic search — Built (`--sem`)
 
-- Embedded ONNX model (`bge-small-en-v1.5`, int8), chunked by heading, then paragraph, then line or word.
+- ONNX model (`bge-small-en-v1.5`, int8; downloaded on first use, or embedded in the bundled build), chunked by heading, then paragraph, then line or word.
 - Chunk hits roll up to files with `max` (best chunk per file) over a full scan. That chunk is the excerpt. Sum-based rollups are rejected because they favour long files.
-- Chunker fixes needed first: merge heading-only and front-matter chunks, or prefix chunks with a title and section breadcrumb.
+- Heading-only and front-matter sections are merged into the next one, and each chunk is embedded with a title and section breadcrumb prefix, counted in a 480-token budget.
 - Behaves like lexical: `--sem` syncs the index on query, embedding only new or changed files, with progress on stderr. `--index --sem` pre-builds it.
 - One index file per search root, `semantic/<hash-of-root>.idx` under the cache dir, with vectors in a contiguous block. Load and rewrite cost is bounded by the searched tree, and projects never overwrite each other.
 - `Ferret.Semantic` is an internal project bundled into the `Ferret` package, and the model is not part of it. The CLI always includes it and ships two ways: the default downloads the int8 model and vocab on first `--sem` use into `models/<model-id>/` under the cache dir (`FERRET_MODEL_DIR` overrides, `FERRET_OFFLINE=1` disables the download (library: `FerretOptions.Offline`), `ferret --model download` pre-fetches); a bundled build (`-p:BundleModel=true`) embeds them and works offline. Both ship as GitHub release archives per platform (`ferret-<rid>` and `ferret-bundled-<rid>`), each holding the exe and the ONNX Runtime library it loads from beside itself.

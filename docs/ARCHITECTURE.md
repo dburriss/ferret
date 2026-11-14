@@ -13,7 +13,7 @@ Status markers match PROJECT.md: **Built**, **Planned** (designed, not built), *
 
 - **Pure core, effects at the edge.** Scoring, tokenising, ranking and rollup are pure functions. File system, cache and model I/O sit behind interfaces supplied by the caller.
 - **One engine, many front ends.** The CLI, Eru's MCP server and embedding apps all call the same search API.
-- **Lexical stays small.** Semantic search is a separate package so library users who only want lexical search avoid the 32 MB model and ONNX Runtime (17–43 MB per platform). The CLI includes it, as a downloading build and a bundled build, both published as release archives.
+- **Lexical stays small.** The 32 MB model is not part of the package and downloads on first semantic use, and lexical search never loads ONNX Runtime. The `Ferret` package still carries ONNX Runtime (17–43 MB per platform), because `Ferret.Semantic` is bundled into it; a lexical-only package is a possible later split. The CLI includes semantic search, as a downloading build and a bundled build, both published as release archives.
 - **Indexes are disposable.** Everything under the cache can be deleted and rebuilt lazily.
 
 ## Library: `Ferret`
@@ -149,15 +149,14 @@ src/Ferret.Cli/
   Deps.fs            AdapterDeps: file source, stdout, stderr, stdin check, debug flag
   GrepCli.fs         plain mode: regex/literal, file and line order
   RankedCli.fs       --lex | --sem | --hybrid
-  MaintenanceCli.fs  --index, --clean, --status, --inspect
-  VersionCli.fs
-  Output.fs          text, table, json (rg JSON Lines), jsonl renderers
+  MaintenanceCli.fs  --index, --clean (--status and --inspect are Planned)
+  Output.fs          text and jsonl renderers (table and rg-style --json are Planned)
   Program.fs         entry point, mode selection, dispatch
 ```
 
-**Built:** `Args`, `Deps`, `GrepCli`, `RankedCli` (`--lex`, `--limit` default 100, and `--scores`), `Output` (text only, with an optional `[score]` prefix) and `Program`, with `--version` handled inline in `Program.fs`. `--sem` (with `--index --sem`, `--clean --sem` and `--model download`). `--hybrid` (`RankedCli.runHybrid`; `--index`/`--clean --hybrid` run both maintenance paths). **Planned:** `VersionCli` and the other renderers. Plain mode supports `-i`, `-F`, `-n`, `-l`, `-c`, `-w`, `-V` and `--debug`.
+**Built:** `Args`, `Deps`, `GrepCli`, `RankedCli` (`--lex`, `--limit` default 100, and `--scores`), `Output` (text only, with an optional `[score]` prefix) and `Program`, with `--version` handled inline in `Program.fs`. `--sem` (with `--index --sem`, `--clean --sem` and `--model download`). `--hybrid` (`RankedCli.runHybrid`; `--index`/`--clean --hybrid` run both maintenance paths). **Planned:** `--status`, `--inspect`, and the table and `--json` renderers. Plain mode supports `-i`, `-F`, `-n`, `-l`, `-c`, `-w`, `-V` and `--debug`.
 
-The assembly is `Ferret.Cli`, not `ferret`: `ferret.dll` would collide with the library's `Ferret.dll` on case-insensitive file systems. The installed command is still `ferret` (`ToolCommandName`).
+The CLI assembly is `ferret` (`AssemblyName`), and the library's is `Ferret.Client`, so the two cannot collide on case-insensitive file systems. The project and namespace are still `Ferret.Cli`, and the tool package is `Ferret.Tool` with command `ferret` (`ToolCommandName`).
 
 ### Conventions
 
@@ -184,7 +183,6 @@ open Ferret
 open Ferret.Cli.GrepCli
 open Ferret.Cli.RankedCli
 open Ferret.Cli.MaintenanceCli
-open Ferret.Cli.VersionCli
 
 let private (|VersionCmd|_|) (r: ParseResults<FerretArgs>) =
     if r.Contains FerretArgs.Version then Some () else None
@@ -202,8 +200,8 @@ let main argv =
         let deps    = AdapterDeps.create isDebug
 
         match parsed with
-        | VersionCmd ()            -> VersionCli.run ()
-        | MaintenanceCmd cmd       -> MaintenanceCli.run deps cmd   // --index, --clean, --status, --inspect
+        | VersionCmd ()            -> printfn "%s" version; 0       // handled inline
+        | MaintenanceCmd cmd       -> MaintenanceCli.run deps cmd   // --index, --clean
         | RankedCmd (mode, cmd)    -> RankedCli.run deps mode cmd   // --lex | --sem | --hybrid
         | GrepCmd cmd              -> GrepCli.run deps cmd          // default
         | _ ->
@@ -212,13 +210,13 @@ let main argv =
     with
     | :? ArguParseException as ex ->
         eprintfn "%s" ex.Message
-        1
+        2
     | ex ->
         let isDebug = argv |> Array.contains "--debug"
         eprintfn "ferret: unexpected error: %s" ex.Message
         if isDebug then eprintfn "%s" (ex.ToString())
         else eprintfn "run with --debug for the full stack trace"
-        1
+        2
 ```
 
 ### ripgrep compatibility
@@ -237,7 +235,7 @@ let main argv =
 
 ### Output
 
-`Output.fs` renders library results to text (default), table, `--json` or `--jsonl`. `--json` in plain mode is `rg`'s JSON Lines format. `--jsonl` is the ranked-mode equivalent for agents, with one object per excerpt line: `{"file","line","score","text"}`, score always present (4 decimals). `--scores` is ignored with it. `--no-snippet` returns metadata only and `--snippet-length <n>` caps excerpt size. Renderers take `SearchResult` and write to a `TextWriter`. The library never prints.
+`Output.fs` renders library results as text (default) or `--jsonl`. A table and `--json` are Planned. `--json` in plain mode is `rg`'s JSON Lines format. `--jsonl` is the ranked-mode equivalent for agents, with one object per excerpt line: `{"file","line","score","text"}`, score always present (4 decimals). `--scores` is ignored with it. `--no-snippet` returns metadata only and `--snippet-length <n>` caps excerpt size. Renderers take `SearchResult` and write to a `TextWriter`. The library never prints.
 
 ## Tests
 
