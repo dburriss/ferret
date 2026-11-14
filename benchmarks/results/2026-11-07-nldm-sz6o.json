@@ -1,0 +1,1007 @@
+{
+  "hyperfine": "hyperfine 2.0.0",
+  "lex": [
+    {
+      "corpus": "linux",
+      "indexBytes": 226991787,
+      "query": "mutex lock",
+      "timings": [
+        {
+          "mean_ms": 26319.851074799997,
+          "median_ms": 26500.8625625,
+          "min_ms": 23672.942792,
+          "peak_rss_mib": 110.484375,
+          "stddev_ms": 2321.056626725345,
+          "tool": "per-run"
+        },
+        {
+          "mean_ms": 42394.023362600004,
+          "median_ms": 42633.1902505,
+          "min_ms": 38842.079958,
+          "peak_rss_mib": 1764.296875,
+          "stddev_ms": 2949.0162744210465,
+          "tool": "index-build"
+        },
+        {
+          "mean_ms": 3332.998620799999,
+          "median_ms": 3301.8475625,
+          "min_ms": 3280.424709,
+          "peak_rss_mib": 344.0390625,
+          "stddev_ms": 55.03594230372427,
+          "tool": "index-warm"
+        }
+      ]
+    },
+    {
+      "corpus": "linux",
+      "indexBytes": 226991787,
+      "query": "memory allocation failure",
+      "timings": [
+        {
+          "mean_ms": 22095.9475458,
+          "median_ms": 21590.529146,
+          "min_ms": 21225.122875,
+          "peak_rss_mib": 110.875,
+          "stddev_ms": 1239.6475428294345,
+          "tool": "per-run"
+        },
+        {
+          "mean_ms": 38327.805275,
+          "median_ms": 36276.012917,
+          "min_ms": 35399.924333999996,
+          "peak_rss_mib": 1764.125,
+          "stddev_ms": 3238.4285469279143,
+          "tool": "index-build"
+        },
+        {
+          "mean_ms": 3383.415050399999,
+          "median_ms": 3382.3962920000004,
+          "min_ms": 3322.060542,
+          "peak_rss_mib": 344.046875,
+          "stddev_ms": 44.967495676374334,
+          "tool": "index-warm"
+        }
+      ]
+    },
+    {
+      "corpus": "dotnet-runtime",
+      "indexBytes": 121402871,
+      "query": "thread pool",
+      "timings": [
+        {
+          "mean_ms": 13318.130158400001,
+          "median_ms": 13554.9449375,
+          "min_ms": 12350.890292,
+          "peak_rss_mib": 119.8828125,
+          "stddev_ms": 710.5084774073595,
+          "tool": "per-run"
+        },
+        {
+          "mean_ms": 18998.712429000003,
+          "median_ms": 18767.398104,
+          "min_ms": 18675.236166000002,
+          "peak_rss_mib": 875.34375,
+          "stddev_ms": 505.9513474168009,
+          "tool": "index-build"
+        },
+        {
+          "mean_ms": 2821.3994169,
+          "median_ms": 2794.4594585,
+          "min_ms": 2750.216209,
+          "peak_rss_mib": 292.359375,
+          "stddev_ms": 104.23725511592222,
+          "tool": "index-warm"
+        }
+      ]
+    },
+    {
+      "corpus": "dotnet-runtime",
+      "indexBytes": 121402871,
+      "query": "garbage collection",
+      "timings": [
+        {
+          "mean_ms": 12174.1619417,
+          "median_ms": 12019.976833499999,
+          "min_ms": 11938.719667000001,
+          "peak_rss_mib": 120.203125,
+          "stddev_ms": 386.888788203955,
+          "tool": "per-run"
+        },
+        {
+          "mean_ms": 18830.336391599994,
+          "median_ms": 18679.1176455,
+          "min_ms": 18552.022833,
+          "peak_rss_mib": 865.6796875,
+          "stddev_ms": 584.4686166165206,
+          "tool": "index-build"
+        },
+        {
+          "mean_ms": 2827.5074542,
+          "median_ms": 2823.3699165,
+          "min_ms": 2809.042917,
+          "peak_rss_mib": 292.5625,
+          "stddev_ms": 17.430226664349316,
+          "tool": "index-warm"
+        }
+      ]
+    },
+    {
+      "corpus": "scifact",
+      "indexBytes": 7107232,
+      "query": "gene expression cancer",
+      "timings": [
+        {
+          "mean_ms": 859.0148207,
+          "median_ms": 853.9349585,
+          "min_ms": 842.592,
+          "peak_rss_mib": 74.015625,
+          "stddev_ms": 19.671815066318104,
+          "tool": "per-run"
+        },
+        {
+          "mean_ms": 1339.2302750999997,
+          "median_ms": 1332.168479,
+          "min_ms": 1306.020417,
+          "peak_rss_mib": 122.6171875,
+          "stddev_ms": 25.32006710675747,
+          "tool": "index-build"
+        },
+        {
+          "mean_ms": 311.1919459,
+          "median_ms": 308.9897915,
+          "min_ms": 304.182083,
+          "peak_rss_mib": 85.8671875,
+          "stddev_ms": 6.045811171119991,
+          "tool": "index-warm"
+        }
+      ]
+    },
+    {
+      "corpus": "scifact",
+      "indexBytes": 7107232,
+      "query": "vitamin deficiency",
+      "timings": [
+        {
+          "mean_ms": 838.5245999000001,
+          "median_ms": 837.4223750000001,
+          "min_ms": 824.885709,
+          "peak_rss_mib": 73.7890625,
+          "stddev_ms": 9.15369743651477,
+          "tool": "per-run"
+        },
+        {
+          "mean_ms": 1328.9479541,
+          "median_ms": 1333.31825,
+          "min_ms": 1290.3286249999999,
+          "peak_rss_mib": 122.453125,
+          "stddev_ms": 21.977887737905956,
+          "tool": "index-build"
+        },
+        {
+          "mean_ms": 307.5010709,
+          "median_ms": 306.361396,
+          "min_ms": 298.25712500000003,
+          "peak_rss_mib": 85.828125,
+          "stddev_ms": 8.48944123601379,
+          "tool": "index-warm"
+        }
+      ]
+    },
+    {
+      "corpus": "nfcorpus",
+      "indexBytes": 5244519,
+      "query": "breast cancer diet",
+      "timings": [
+        {
+          "mean_ms": 669.9580377000001,
+          "median_ms": 669.723042,
+          "min_ms": 646.790667,
+          "peak_rss_mib": 73.1015625,
+          "stddev_ms": 14.743394784258587,
+          "tool": "per-run"
+        },
+        {
+          "mean_ms": 1080.3332582,
+          "median_ms": 1075.6920830000001,
+          "min_ms": 1051.190125,
+          "peak_rss_mib": 109.9921875,
+          "stddev_ms": 33.35799929936049,
+          "tool": "index-build"
+        },
+        {
+          "mean_ms": 259.2605168,
+          "median_ms": 257.58191650000003,
+          "min_ms": 251.97270799999998,
+          "peak_rss_mib": 80.328125,
+          "stddev_ms": 6.0479007039767145,
+          "tool": "index-warm"
+        }
+      ]
+    },
+    {
+      "corpus": "nfcorpus",
+      "indexBytes": 5244519,
+      "query": "cholesterol",
+      "timings": [
+        {
+          "mean_ms": 656.5612542000001,
+          "median_ms": 658.1550835,
+          "min_ms": 636.604791,
+          "peak_rss_mib": 73.0234375,
+          "stddev_ms": 10.584370626114028,
+          "tool": "per-run"
+        },
+        {
+          "mean_ms": 1078.3321084000002,
+          "median_ms": 1078.236333,
+          "min_ms": 1060.105417,
+          "peak_rss_mib": 109.890625,
+          "stddev_ms": 11.378642570731207,
+          "tool": "index-build"
+        },
+        {
+          "mean_ms": 255.13447500000004,
+          "median_ms": 254.331188,
+          "min_ms": 250.35029200000002,
+          "peak_rss_mib": 80.765625,
+          "stddev_ms": 3.936787022347561,
+          "tool": "index-warm"
+        }
+      ]
+    },
+    {
+      "corpus": "fsharp-docs",
+      "indexBytes": 540425,
+      "query": "pattern matching",
+      "timings": [
+        {
+          "mean_ms": 255.63502490000002,
+          "median_ms": 255.58760400000003,
+          "min_ms": 254.16920800000003,
+          "peak_rss_mib": 72.6171875,
+          "stddev_ms": 1.2689486282940796,
+          "tool": "per-run"
+        },
+        {
+          "mean_ms": 299.1284003,
+          "median_ms": 297.42935400000005,
+          "min_ms": 294.8165,
+          "peak_rss_mib": 77.40625,
+          "stddev_ms": 4.339429413273099,
+          "tool": "index-build"
+        },
+        {
+          "mean_ms": 153.70381659999998,
+          "median_ms": 153.1649375,
+          "min_ms": 150.758375,
+          "peak_rss_mib": 73.3515625,
+          "stddev_ms": 2.515872348482474,
+          "tool": "index-warm"
+        }
+      ]
+    },
+    {
+      "corpus": "fsharp-docs",
+      "indexBytes": 540425,
+      "query": "async workflow",
+      "timings": [
+        {
+          "mean_ms": 238.92629610000006,
+          "median_ms": 238.50387550000002,
+          "min_ms": 235.505667,
+          "peak_rss_mib": 72.5390625,
+          "stddev_ms": 2.4826171217143442,
+          "tool": "per-run"
+        },
+        {
+          "mean_ms": 278.1503708,
+          "median_ms": 277.35785400000003,
+          "min_ms": 276.02125,
+          "peak_rss_mib": 77.375,
+          "stddev_ms": 2.117494449984839,
+          "tool": "index-build"
+        },
+        {
+          "mean_ms": 133.2671957,
+          "median_ms": 133.46716650000002,
+          "min_ms": 130.097833,
+          "peak_rss_mib": 73.0078125,
+          "stddev_ms": 1.6174498075303643,
+          "tool": "index-warm"
+        }
+      ]
+    }
+  ],
+  "os": "macOS 26.7.2",
+  "results": [
+    {
+      "corpus": "linux",
+      "flags": [],
+      "pattern": "mutex_lock",
+      "timings": [
+        {
+          "mean_ms": 1039.4448292999996,
+          "median_ms": 1036.2473545,
+          "min_ms": 1004.1268329999999,
+          "peak_rss_mib": 14.390625,
+          "stddev_ms": 28.783588123078022,
+          "tool": "rg"
+        },
+        {
+          "mean_ms": 8249.647724999999,
+          "median_ms": 8266.0930835,
+          "min_ms": 8052.724417,
+          "peak_rss_mib": 78.765625,
+          "stddev_ms": 87.24608613470187,
+          "tool": "ferret"
+        }
+      ]
+    },
+    {
+      "corpus": "linux",
+      "flags": [],
+      "pattern": "TODO",
+      "timings": [
+        {
+          "mean_ms": 982.0046751,
+          "median_ms": 987.328521,
+          "min_ms": 954.2013340000001,
+          "peak_rss_mib": 14.4609375,
+          "stddev_ms": 17.990736358014306,
+          "tool": "rg"
+        },
+        {
+          "mean_ms": 8223.9926374,
+          "median_ms": 8227.477479000001,
+          "min_ms": 8161.095124999999,
+          "peak_rss_mib": 78.703125,
+          "stddev_ms": 42.7220163224176,
+          "tool": "ferret"
+        }
+      ]
+    },
+    {
+      "corpus": "linux",
+      "flags": [
+        "-F"
+      ],
+      "pattern": "struct file_operations",
+      "timings": [
+        {
+          "mean_ms": 978.9786959,
+          "median_ms": 982.1006875,
+          "min_ms": 952.5862920000001,
+          "peak_rss_mib": 14.4375,
+          "stddev_ms": 17.592669135074384,
+          "tool": "rg"
+        },
+        {
+          "mean_ms": 9181.7522624,
+          "median_ms": 8621.559833,
+          "min_ms": 8235.987207999999,
+          "peak_rss_mib": 78.8203125,
+          "stddev_ms": 1862.5243035256326,
+          "tool": "ferret"
+        }
+      ]
+    },
+    {
+      "corpus": "linux",
+      "flags": [],
+      "pattern": "[A-Z]{5}_[A-Z]{5}",
+      "timings": [
+        {
+          "mean_ms": 1506.4842251999999,
+          "median_ms": 1490.781396,
+          "min_ms": 1451.670542,
+          "peak_rss_mib": 84.6171875,
+          "stddev_ms": 51.42816465478041,
+          "tool": "rg"
+        },
+        {
+          "mean_ms": 9719.0699374,
+          "median_ms": 9704.548875,
+          "min_ms": 9632.9235,
+          "peak_rss_mib": 78.8671875,
+          "stddev_ms": 64.0249839604951,
+          "tool": "ferret"
+        }
+      ]
+    },
+    {
+      "corpus": "linux",
+      "flags": [
+        "-i"
+      ],
+      "pattern": "hello",
+      "timings": [
+        {
+          "mean_ms": 999.9135127000001,
+          "median_ms": 991.333396,
+          "min_ms": 958.8502080000001,
+          "peak_rss_mib": 14.1171875,
+          "stddev_ms": 32.83505027113377,
+          "tool": "rg"
+        },
+        {
+          "mean_ms": 8726.6633749,
+          "median_ms": 8670.836729,
+          "min_ms": 8201.751625,
+          "peak_rss_mib": 78.796875,
+          "stddev_ms": 468.84878148421257,
+          "tool": "ferret"
+        }
+      ]
+    },
+    {
+      "corpus": "linux",
+      "flags": [],
+      "pattern": "zzzznomatch",
+      "timings": [
+        {
+          "mean_ms": 970.5666127000001,
+          "median_ms": 973.5480000000001,
+          "min_ms": 937.6936250000001,
+          "peak_rss_mib": 14.2421875,
+          "stddev_ms": 20.49949978810471,
+          "tool": "rg"
+        },
+        {
+          "mean_ms": 8190.515145999999,
+          "median_ms": 8193.904313000001,
+          "min_ms": 8129.205750000001,
+          "peak_rss_mib": 78.609375,
+          "stddev_ms": 60.83534397336252,
+          "tool": "ferret"
+        }
+      ]
+    },
+    {
+      "corpus": "dotnet-runtime",
+      "flags": [],
+      "pattern": "mutex_lock",
+      "timings": [
+        {
+          "mean_ms": 734.1507209000001,
+          "median_ms": 733.230417,
+          "min_ms": 712.764083,
+          "peak_rss_mib": 16.6875,
+          "stddev_ms": 12.314770335808518,
+          "tool": "rg"
+        },
+        {
+          "mean_ms": 6143.665754199999,
+          "median_ms": 6156.7969785000005,
+          "min_ms": 6064.801916,
+          "peak_rss_mib": 83.203125,
+          "stddev_ms": 47.83451655578411,
+          "tool": "ferret"
+        }
+      ]
+    },
+    {
+      "corpus": "dotnet-runtime",
+      "flags": [],
+      "pattern": "TODO",
+      "timings": [
+        {
+          "mean_ms": 741.9992875000002,
+          "median_ms": 735.1323540000001,
+          "min_ms": 721.705458,
+          "peak_rss_mib": 16.25,
+          "stddev_ms": 16.42085827978982,
+          "tool": "rg"
+        },
+        {
+          "mean_ms": 6213.033562499999,
+          "median_ms": 6167.689187500001,
+          "min_ms": 6126.256833,
+          "peak_rss_mib": 83.15625,
+          "stddev_ms": 107.91766724647456,
+          "tool": "ferret"
+        }
+      ]
+    },
+    {
+      "corpus": "dotnet-runtime",
+      "flags": [
+        "-F"
+      ],
+      "pattern": "struct file_operations",
+      "timings": [
+        {
+          "mean_ms": 742.4273793000001,
+          "median_ms": 740.2839375000001,
+          "min_ms": 720.942333,
+          "peak_rss_mib": 16.6171875,
+          "stddev_ms": 15.867472533584223,
+          "tool": "rg"
+        },
+        {
+          "mean_ms": 6091.2916875,
+          "median_ms": 6090.424395499999,
+          "min_ms": 6015.8862500000005,
+          "peak_rss_mib": 83.2421875,
+          "stddev_ms": 37.07021315649128,
+          "tool": "ferret"
+        }
+      ]
+    },
+    {
+      "corpus": "dotnet-runtime",
+      "flags": [],
+      "pattern": "[A-Z]{5}_[A-Z]{5}",
+      "timings": [
+        {
+          "mean_ms": 796.1005833000002,
+          "median_ms": 793.1500625000001,
+          "min_ms": 778.0229580000001,
+          "peak_rss_mib": 18.6015625,
+          "stddev_ms": 13.595411364871168,
+          "tool": "rg"
+        },
+        {
+          "mean_ms": 6222.555416500001,
+          "median_ms": 6204.248271,
+          "min_ms": 6154.257165999999,
+          "peak_rss_mib": 83.28125,
+          "stddev_ms": 59.07001626194703,
+          "tool": "ferret"
+        }
+      ]
+    },
+    {
+      "corpus": "dotnet-runtime",
+      "flags": [
+        "-i"
+      ],
+      "pattern": "hello",
+      "timings": [
+        {
+          "mean_ms": 760.5956583000002,
+          "median_ms": 749.366979,
+          "min_ms": 731.78325,
+          "peak_rss_mib": 16.71875,
+          "stddev_ms": 29.76152469854412,
+          "tool": "rg"
+        },
+        {
+          "mean_ms": 6152.491516599999,
+          "median_ms": 6158.8646665,
+          "min_ms": 6073.770416,
+          "peak_rss_mib": 82.9609375,
+          "stddev_ms": 60.226372446867764,
+          "tool": "ferret"
+        }
+      ]
+    },
+    {
+      "corpus": "dotnet-runtime",
+      "flags": [],
+      "pattern": "zzzznomatch",
+      "timings": [
+        {
+          "mean_ms": 739.4771999999999,
+          "median_ms": 735.096062,
+          "min_ms": 721.44175,
+          "peak_rss_mib": 16.265625,
+          "stddev_ms": 17.388556027666496,
+          "tool": "rg"
+        },
+        {
+          "mean_ms": 6101.0930456999995,
+          "median_ms": 6076.698896,
+          "min_ms": 6019.439416,
+          "peak_rss_mib": 83.1640625,
+          "stddev_ms": 60.738278180975556,
+          "tool": "ferret"
+        }
+      ]
+    }
+  ],
+  "runs": 10,
+  "semantic": [
+    {
+      "buildRuns": 3,
+      "ckIndexBytes": 4547531,
+      "corpus": "fsharp-docs",
+      "ferretIndexBytes": 2552989,
+      "mode": "--sem",
+      "phases": {
+        "build": [
+          {
+            "ms": 1,
+            "phase": "ferret.index.load",
+            "tags": "loaded=False"
+          },
+          {
+            "ms": 12.4,
+            "phase": "ferret.stamp",
+            "tags": "files=170"
+          },
+          {
+            "ms": 7029.1,
+            "phase": "ferret.index.build",
+            "tags": "files.total=170 files.built=164 chunks=1637 tokenize.ms=4091.8 inference.ms=95817.9 tokens=364358 embed.wall.ms=6726.9"
+          },
+          {
+            "ms": 2,
+            "phase": "ferret.index.save",
+            "tags": "saved=True files.removed=0"
+          },
+          {
+            "ms": 0.9,
+            "phase": "ferret.embed",
+            "tags": "kind=query tokenize.ms=0 inference.ms=0.9 tokens=4"
+          },
+          {
+            "ms": 4.7,
+            "phase": "ferret.rank",
+            "tags": "files=164"
+          },
+          {
+            "ms": 9.1,
+            "phase": "ferret.excerpts",
+            "tags": "files=101"
+          }
+        ],
+        "warm": [
+          {
+            "ms": 2.5,
+            "phase": "ferret.index.load",
+            "tags": "loaded=True"
+          },
+          {
+            "ms": 12.1,
+            "phase": "ferret.stamp",
+            "tags": "files=170"
+          },
+          {
+            "ms": 3,
+            "phase": "ferret.index.build",
+            "tags": "files.total=170 files.built=0 chunks=0 tokenize.ms=0 inference.ms=0 tokens=0 embed.wall.ms=0.1"
+          },
+          {
+            "ms": 0,
+            "phase": "ferret.index.save",
+            "tags": "saved=False files.removed=0"
+          },
+          {
+            "ms": 87.8,
+            "phase": "ferret.embed",
+            "tags": "kind=query tokenize.ms=3.6 inference.ms=4.2 tokens=4"
+          },
+          {
+            "ms": 4.5,
+            "phase": "ferret.rank",
+            "tags": "files=164"
+          },
+          {
+            "ms": 8.8,
+            "phase": "ferret.excerpts",
+            "tags": "files=101"
+          }
+        ]
+      },
+      "query": "pattern matching",
+      "timings": [
+        {
+          "mean_ms": 7075.040903000001,
+          "median_ms": 7053.582332999999,
+          "min_ms": 7050.471917000001,
+          "peak_rss_mib": 854.65625,
+          "stddev_ms": 39.89136003476336,
+          "tool": "ferret index-build"
+        },
+        {
+          "mean_ms": 65075.45281966668,
+          "median_ms": 65003.332334000006,
+          "min_ms": 64935.91233300001,
+          "peak_rss_mib": 375.6875,
+          "stddev_ms": 186.37767983459784,
+          "tool": "ck index-build"
+        },
+        {
+          "mean_ms": 217.632071,
+          "median_ms": 217.762917,
+          "min_ms": 214.79408400000003,
+          "peak_rss_mib": 193.03125,
+          "stddev_ms": 1.5396051611200665,
+          "tool": "ferret index-warm"
+        },
+        {
+          "mean_ms": 159.4158043,
+          "median_ms": 159.247292,
+          "min_ms": 155.6305,
+          "peak_rss_mib": 268.796875,
+          "stddev_ms": 1.8564447075395387,
+          "tool": "ck index-warm"
+        }
+      ]
+    },
+    {
+      "buildRuns": 3,
+      "ckIndexBytes": 4547531,
+      "corpus": "fsharp-docs",
+      "ferretIndexBytes": 2552989,
+      "mode": "--sem",
+      "phases": null,
+      "query": "how do I handle errors in async code",
+      "timings": [
+        {
+          "mean_ms": 7548.395083666666,
+          "median_ms": 7543.192834,
+          "min_ms": 7359.8335,
+          "peak_rss_mib": 846.609375,
+          "stddev_ms": 191.21579085486593,
+          "tool": "ferret index-build"
+        },
+        {
+          "mean_ms": 66119.28529133333,
+          "median_ms": 65861.246583,
+          "min_ms": 65683.437958,
+          "peak_rss_mib": 389.59375,
+          "stddev_ms": 607.4638720911518,
+          "tool": "ck index-build"
+        },
+        {
+          "mean_ms": 221.1410083,
+          "median_ms": 221.9958745,
+          "min_ms": 215.45375,
+          "peak_rss_mib": 193.0546875,
+          "stddev_ms": 3.2583307274765727,
+          "tool": "ferret index-warm"
+        },
+        {
+          "mean_ms": 159.3408914,
+          "median_ms": 159.0513745,
+          "min_ms": 153.218625,
+          "peak_rss_mib": 268.953125,
+          "stddev_ms": 3.4227131049144566,
+          "tool": "ck index-warm"
+        }
+      ]
+    },
+    {
+      "buildRuns": 3,
+      "ckIndexBytes": 4547531,
+      "corpus": "fsharp-docs",
+      "ferretIndexBytes": 3093414,
+      "mode": "--hybrid",
+      "phases": {
+        "build": [
+          {
+            "ms": 0.2,
+            "phase": "ferret.index.load",
+            "tags": "loaded=False"
+          },
+          {
+            "ms": 7.6,
+            "phase": "ferret.enumerate",
+            "tags": "files=170"
+          },
+          {
+            "ms": 11.7,
+            "phase": "ferret.stamp",
+            "tags": "files=170"
+          },
+          {
+            "ms": 190.5,
+            "phase": "ferret.index.build",
+            "tags": "files.total=170 files.reused=0 files.built=164"
+          },
+          {
+            "ms": 8.9,
+            "phase": "ferret.index.save",
+            "tags": "saved=True entries=164 files.removed=0"
+          },
+          {
+            "ms": 3.2,
+            "phase": "ferret.rank",
+            "tags": "candidates=164"
+          },
+          {
+            "ms": 38.7,
+            "phase": "ferret.excerpts",
+            "tags": "files=79"
+          },
+          {
+            "ms": 0.6,
+            "phase": "ferret.index.load",
+            "tags": "loaded=False"
+          },
+          {
+            "ms": 7.9,
+            "phase": "ferret.stamp",
+            "tags": "files=170"
+          },
+          {
+            "ms": 8054,
+            "phase": "ferret.index.build",
+            "tags": "files.total=170 files.built=164 chunks=1637 tokenize.ms=4459.6 inference.ms=109007.8 tokens=364358 embed.wall.ms=7705.1"
+          },
+          {
+            "ms": 1.6,
+            "phase": "ferret.index.save",
+            "tags": "saved=True files.removed=0"
+          },
+          {
+            "ms": 1,
+            "phase": "ferret.embed",
+            "tags": "kind=query tokenize.ms=0 inference.ms=0.9 tokens=4"
+          },
+          {
+            "ms": 5.1,
+            "phase": "ferret.rank",
+            "tags": "files=164"
+          },
+          {
+            "ms": 9.8,
+            "phase": "ferret.excerpts",
+            "tags": "files=100"
+          },
+          {
+            "ms": 3.5,
+            "phase": "ferret.fuse",
+            "tags": "lexical=79 semantic=100 fused=101"
+          }
+        ],
+        "warm": [
+          {
+            "ms": 8.4,
+            "phase": "ferret.index.load",
+            "tags": "loaded=True entries=164"
+          },
+          {
+            "ms": 5.9,
+            "phase": "ferret.enumerate",
+            "tags": "files=170"
+          },
+          {
+            "ms": 8.5,
+            "phase": "ferret.stamp",
+            "tags": "files=170"
+          },
+          {
+            "ms": 2.9,
+            "phase": "ferret.index.build",
+            "tags": "files.total=170 files.reused=164 files.built=0"
+          },
+          {
+            "ms": 0.1,
+            "phase": "ferret.index.save",
+            "tags": "saved=False entries=164 files.removed=0"
+          },
+          {
+            "ms": 2.8,
+            "phase": "ferret.rank",
+            "tags": "candidates=164"
+          },
+          {
+            "ms": 39.5,
+            "phase": "ferret.excerpts",
+            "tags": "files=79"
+          },
+          {
+            "ms": 1.3,
+            "phase": "ferret.index.load",
+            "tags": "loaded=True"
+          },
+          {
+            "ms": 7.6,
+            "phase": "ferret.stamp",
+            "tags": "files=170"
+          },
+          {
+            "ms": 3.4,
+            "phase": "ferret.index.build",
+            "tags": "files.total=170 files.built=0 chunks=0 tokenize.ms=0 inference.ms=0 tokens=0 embed.wall.ms=0.1"
+          },
+          {
+            "ms": 0,
+            "phase": "ferret.index.save",
+            "tags": "saved=False files.removed=0"
+          },
+          {
+            "ms": 89.4,
+            "phase": "ferret.embed",
+            "tags": "kind=query tokenize.ms=4 inference.ms=4.3 tokens=4"
+          },
+          {
+            "ms": 4.7,
+            "phase": "ferret.rank",
+            "tags": "files=164"
+          },
+          {
+            "ms": 9.9,
+            "phase": "ferret.excerpts",
+            "tags": "files=100"
+          },
+          {
+            "ms": 3.1,
+            "phase": "ferret.fuse",
+            "tags": "lexical=79 semantic=100 fused=101"
+          }
+        ]
+      },
+      "query": "pattern matching",
+      "timings": [
+        {
+          "mean_ms": 7500.382777999999,
+          "median_ms": 7508.663875,
+          "min_ms": 7325.570875,
+          "peak_rss_mib": 862.796875,
+          "stddev_ms": 170.82196484207495,
+          "tool": "ferret index-build"
+        },
+        {
+          "mean_ms": 66490.08452799999,
+          "median_ms": 65604.531875,
+          "min_ms": 65554.802834,
+          "peak_rss_mib": 368.375,
+          "stddev_ms": 1577.0848213684874,
+          "tool": "ck index-build"
+        },
+        {
+          "mean_ms": 284.94264580000004,
+          "median_ms": 284.42456250000004,
+          "min_ms": 281.37325000000004,
+          "peak_rss_mib": 197.1015625,
+          "stddev_ms": 2.6476374005321905,
+          "tool": "ferret index-warm"
+        },
+        {
+          "mean_ms": 194.7546877,
+          "median_ms": 188.64747950000003,
+          "min_ms": 166.859125,
+          "peak_rss_mib": 272.2734375,
+          "stddev_ms": 31.75099715444949,
+          "tool": "ck index-warm"
+        }
+      ]
+    },
+    {
+      "buildRuns": 3,
+      "ckIndexBytes": 4547531,
+      "corpus": "fsharp-docs",
+      "ferretIndexBytes": 3093414,
+      "mode": "--hybrid",
+      "phases": null,
+      "query": "how do I handle errors in async code",
+      "timings": [
+        {
+          "mean_ms": 7719.976194333333,
+          "median_ms": 7691.334000000001,
+          "min_ms": 7657.201292,
+          "peak_rss_mib": 852.703125,
+          "stddev_ms": 80.98811401110235,
+          "tool": "ferret index-build"
+        },
+        {
+          "mean_ms": 65901.757722,
+          "median_ms": 65310.407083,
+          "min_ms": 65065.766625,
+          "peak_rss_mib": 378.125,
+          "stddev_ms": 1242.1515857246404,
+          "tool": "ck index-build"
+        },
+        {
+          "mean_ms": 266.1266291,
+          "median_ms": 265.4306875,
+          "min_ms": 262.563708,
+          "peak_rss_mib": 196.8515625,
+          "stddev_ms": 2.8443655752756505,
+          "tool": "ferret index-warm"
+        },
+        {
+          "mean_ms": 164.8914751,
+          "median_ms": 164.3307915,
+          "min_ms": 163.182125,
+          "peak_rss_mib": 269.1328125,
+          "stddev_ms": 1.6992683503367914,
+          "tool": "ck index-warm"
+        }
+      ]
+    }
+  ]
+}
