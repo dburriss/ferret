@@ -256,6 +256,156 @@
  },
  {
   "id": "q32",
+  "type": "typo",
+  "query": "paymant gateway",
+  "relevant": {
+   "PaymentGateway.md": 2
+  }
+ },
+ {
+  "id": "q33",
+  "type": "typo",
+  "query": "frad model",
+  "relevant": {
+   "FraudModel.md": 2,
+   "FraudCheck.md": 1
+  }
+ },
+ {
+  "id": "q34",
+  "type": "typo",
+  "query": "refnd processor",
+  "relevant": {
+   "RefundProcessor.md": 2
+  }
+ },
+ {
+  "id": "q35",
+  "type": "typo",
+  "query": "subscripton billing",
+  "relevant": {
+   "SubscriptionBilling.md": 2
+  }
+ },
+ {
+  "id": "q36",
+  "type": "typo",
+  "query": "delivry slot",
+  "relevant": {
+   "DeliverySlotApi.md": 2
+  }
+ },
+ {
+  "id": "q37",
+  "type": "typo",
+  "query": "carier gateway",
+  "relevant": {
+   "CarrierGateway.md": 2
+  }
+ },
+ {
+  "id": "q38",
+  "type": "typo",
+  "query": "serch indexer",
+  "relevant": {
+   "SearchIndexer.md": 2
+  }
+ },
+ {
+  "id": "q39",
+  "type": "typo",
+  "query": "moderater",
+  "relevant": {
+   "ReviewModerator.md": 2
+  }
+ },
+ {
+  "id": "q40",
+  "type": "typo",
+  "query": "pyament api",
+  "relevant": {
+   "PaymentsApi.md": 2
+  }
+ },
+ {
+  "id": "q41",
+  "type": "typo",
+  "query": "sku lookpu",
+  "relevant": {
+   "SKULookup.md": 2
+  }
+ },
+ {
+  "id": "q42",
+  "type": "prefix",
+  "query": "paym",
+  "relevant": {
+   "PaymentsApi.md": 2,
+   "PaymentGateway.md": 2
+  }
+ },
+ {
+  "id": "q43",
+  "type": "prefix",
+  "query": "fraud mod",
+  "relevant": {
+   "FraudModel.md": 2,
+   "FraudCheck.md": 1
+  }
+ },
+ {
+  "id": "q44",
+  "type": "prefix",
+  "query": "delivery slo",
+  "relevant": {
+   "DeliverySlotApi.md": 2
+  }
+ },
+ {
+  "id": "q45",
+  "type": "prefix",
+  "query": "carr",
+  "relevant": {
+   "CarrierGateway.md": 2,
+   "ParcelLabeler.md": 1,
+   "DeliverySlotApi.md": 1
+  }
+ },
+ {
+  "id": "q46",
+  "type": "prefix",
+  "query": "refu",
+  "relevant": {
+   "RefundProcessor.md": 2,
+   "ReturnsPortal.md": 1
+  }
+ },
+ {
+  "id": "q47",
+  "type": "prefix",
+  "query": "warehouse rou",
+  "relevant": {
+   "WarehouseRouter.md": 2
+  }
+ },
+ {
+  "id": "q48",
+  "type": "prefix",
+  "query": "notif",
+  "relevant": {
+   "PushNotifier.md": 2
+  }
+ },
+ {
+  "id": "q49",
+  "type": "prefix",
+  "query": "search ind",
+  "relevant": {
+   "SearchIndexer.md": 2
+  }
+ },
+ {
+  "id": "q50",
   "type": "vocab",
   "query": "block dodgy orders",
   "relevant": {
@@ -264,7 +414,7 @@
   }
  },
  {
-  "id": "q33",
+  "id": "q51",
   "type": "vocab",
   "query": "tell customer parcel is late",
   "relevant": {
@@ -273,7 +423,7 @@
   }
  },
  {
-  "id": "q34",
+  "id": "q52",
   "type": "vocab",
   "query": "money back to customer",
   "relevant": {
@@ -281,7 +431,7 @@
   }
  },
  {
-  "id": "q35",
+  "id": "q53",
   "type": "vocab",
   "query": "stop fake reviews",
   "relevant": {

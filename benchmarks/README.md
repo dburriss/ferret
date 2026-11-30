@@ -47,6 +47,7 @@ Runs Ferret's BM25 over labelled datasets and reports nDCG@10, recall@100 and MR
 | `scifact` | BEIR SciFact, scientific abstracts | 300 | `mise run fetch:corpus` |
 | `nfcorpus` | BEIR NFCorpus, nutrition and medical | 323 | `mise run fetch:corpus` |
 | `fsharp-docs` | `docs/fsharp` from dotnet/docs, real markdown | 42 | `mise run fetch:fsharp-docs` |
+| `entities` | 31 synthetic service docs (PascalCase names), for identifier, typo and prefix queries | 53 | checked in, no fetch |
 
 The F# docs queries are hand-written with graded labels (2 = canonical page, 1 = also relevant). They are checked in at `tests/corpus/relevance/fsharp-docs/queries.json` and split into `keyword`, `question` and `exact` types. The eval prints a score per type, because the types behave very differently: BM25 is strong on keyword and exact-token queries and weak on natural-language questions.
 
@@ -65,7 +66,7 @@ Unless `--no-parity` is given, every query also runs through the persisted-index
 
 ### Rankers
 
-`--ranker lex|sem|hybrid` picks what is scored (default `lex`). `sem` and `hybrid` embed every document (fsharp-docs about a minute the first time; SciFact and NFCorpus much longer), skip the index parity pass and are not logged. Baselines: `relevance-baseline.json` (lex), `relevance-baseline-sem.json` and `relevance-baseline-hybrid.json`.
+`--ranker lex|sem|hybrid|fuz|fuz-prefix` picks what is scored (default `lex`). `sem` and `hybrid` embed every document (fsharp-docs about a minute the first time; SciFact and NFCorpus much longer), skip the index parity pass and are not logged. `fuz` and `fuz-prefix` (`--fuz` without and with `--prefix`) search the in-memory index, so a full run takes about a minute; they skip the parity pass too (fuzzy parity is a unit test) and are not logged. Baselines: `relevance-baseline.json` (lex), `relevance-baseline-sem.json`, `relevance-baseline-hybrid.json`, `relevance-baseline-fuz.json` and `relevance-baseline-fuz-prefix.json`.
 
 `hybrid` caches both rankings per query and prints a table of BM25, semantic and RRF variants (k = 60 with weights 1:1, 2:1 and 1:2, and k = 20), overall and per type. The row that is scored and gated is k = 60, 1:1, unless `--rrf-k N` and `--rrf-w LEX:SEM` choose another. Only `--update` writes a baseline.
 

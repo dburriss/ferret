@@ -1,0 +1,81 @@
+{
+  "timestamp": "2026-11-30T08:48:11.9877020\u002B00:00",
+  "inputHash": "5c31131a",
+  "commit": "4d3e33e",
+  "dirty": true,
+  "datasets": {
+    "scifact": {
+      "queries": 300,
+      "ndcg10": 0.673,
+      "recall100": 0.922,
+      "mrr10": 0.634
+    },
+    "nfcorpus": {
+      "queries": 323,
+      "ndcg10": 0.322,
+      "recall100": 0.246,
+      "mrr10": 0.522
+    },
+    "fsharp-docs": {
+      "queries": 42,
+      "ndcg10": 0.874,
+      "recall100": 0.992,
+      "mrr10": 0.909,
+      "byType": {
+        "keyword": {
+          "queries": 20,
+          "ndcg10": 0.963,
+          "mrr10": 0.975
+        },
+        "question": {
+          "queries": 16,
+          "ndcg10": 0.715,
+          "mrr10": 0.792
+        },
+        "exact": {
+          "queries": 6,
+          "ndcg10": 1,
+          "mrr10": 1
+        }
+      }
+    },
+    "entities": {
+      "queries": 53,
+      "ndcg10": 0.814,
+      "recall100": 0.858,
+      "mrr10": 0.816,
+      "byType": {
+        "exact": {
+          "queries": 6,
+          "ndcg10": 1,
+          "mrr10": 1
+        },
+        "compound": {
+          "queries": 10,
+          "ndcg10": 0.956,
+          "mrr10": 1
+        },
+        "parts": {
+          "queries": 10,
+          "ndcg10": 1,
+          "mrr10": 1
+        },
+        "typo": {
+          "queries": 15,
+          "ndcg10": 0.737,
+          "mrr10": 0.717
+        },
+        "prefix": {
+          "queries": 8,
+          "ndcg10": 0.475,
+          "mrr10": 0.5
+        },
+        "vocab": {
+          "queries": 4,
+          "ndcg10": 0.678,
+          "mrr10": 0.625
+        }
+      }
+    }
+  }
+}

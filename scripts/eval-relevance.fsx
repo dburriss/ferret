@@ -1,7 +1,7 @@
 // Runs Ferret's BM25 over fetched BEIR datasets and the F# docs set and prints nDCG@10, recall@100 and MRR@10.
 // Compares against benchmarks/relevance-baseline.json and exits 1 if nDCG@10 drops by more than the tolerance.
 // Build first: dotnet build -c Release src/Ferret.Semantic
-// Usage: dotnet fsi scripts/eval-relevance.fsx [scifact|nfcorpus|fsharp-docs|entities ...] [--update] [--no-parity] [--ranker lex|sem|hybrid] [--rrf-k N] [--rrf-w LEX:SEM]
+// Usage: dotnet fsi scripts/eval-relevance.fsx [scifact|nfcorpus|fsharp-docs|entities ...] [--update] [--no-parity] [--ranker lex|sem|hybrid|fuz|fuz-prefix] [--rrf-k N] [--rrf-w LEX:SEM]
 //   no dataset: run all. --update: write the measured scores as the new baseline.
 //   --ranker sem: semantic search instead of BM25 (downloads the model on first use and embeds every document, so
 //   fsharp-docs takes about a minute and SciFact/NFCorpus much longer). It has its own baseline file
@@ -10,6 +10,9 @@
 //   RRF variants (k=60 with weights 1:1, 2:1, 1:2, plus k=20 as a sensitivity point) per dataset and per type. The
 //   scored variant (baseline, gate) is k=60 1:1 unless --rrf-k / --rrf-w pick another. Own baseline file
 //   (benchmarks/relevance-baseline-hybrid.json); not logged. Never writes a baseline without --update.
+//   --ranker fuz: fuzzy search (a query word in no file stands for indexed words within a few edits); fuz-prefix also
+//   lets the last word match as a prefix. Each has its own baseline file (relevance-baseline-fuz.json,
+//   relevance-baseline-fuz-prefix.json), skips the parity check and is not logged.
 // Every query also runs through the persisted-index path (Search.searchIndexed, in-memory store) and must give
 // exactly the same files, order, scores and excerpts as the per-run path; any difference exits 1.
 // --no-parity skips that and times only the per-run path. A saved and reloaded index must equal the in-memory one.
@@ -40,10 +43,13 @@ let ranker =
     match option "--ranker" with
     | Some "sem" -> "sem"
     | Some "hybrid" -> "hybrid"
+    | Some "fuz" -> "fuz"
+    | Some "fuz-prefix" -> "fuz-prefix"
     | Some "lex" | None -> "lex"
-    | Some _ -> failwith "--ranker takes lex, sem or hybrid"
+    | Some _ -> failwith "--ranker takes lex, sem, hybrid, fuz or fuz-prefix"
 let semantic = ranker = "sem"
 let hybrid = ranker = "hybrid"
+let fuzzy = ranker = "fuz" || ranker = "fuz-prefix"
 
 // The variant a hybrid run scores and gates on.
 let primaryVariant =
@@ -59,10 +65,13 @@ let baselinePath =
         match ranker with
         | "sem" -> "relevance-baseline-sem.json"
         | "hybrid" -> "relevance-baseline-hybrid.json"
+        | "fuz" -> "relevance-baseline-fuz.json"
+        | "fuz-prefix" -> "relevance-baseline-fuz-prefix.json"
         | _ -> "relevance-baseline.json"
     Path.Combine(root, "benchmarks", file)
 
-// Semantic and hybrid results come from an index that is built once, so there is no per-run path to compare with.
+// Semantic and hybrid results come from an index that is built once, so there is no per-run path to compare with. Fuzzy
+// ranks from the index too; its parity is a unit test.
 let parity = ranker = "lex" && not (List.contains "--no-parity" args)
 
 let flagValues = [ "--ranker"; "--rrf-k"; "--rrf-w" ] |> List.choose option
@@ -181,6 +190,8 @@ let rank (store: Index.MemoryIndexStore) (text: string) docs =
         let sem = Semantic.SemanticSearch.search cacheDir embedder ignore2 files docs text 100
         arms[text] <- (lex, sem)
         fused primaryVariant (lex, sem)
+    elif fuzzy then
+        Search.searchFuzzyIndexed store files [ docs ] text (ranker = "fuz-prefix") 100 |> fst
     elif semantic then
         Semantic.SemanticSearch.search cacheDir embedder ignore2 files docs text 100
     else

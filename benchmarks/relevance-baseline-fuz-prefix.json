@@ -1,0 +1,22 @@
+{
+  "entities": {
+    "ndcg10": 0.956,
+    "recall100": 0.991,
+    "mrr10": 0.956
+  },
+  "fsharp-docs": {
+    "ndcg10": 0.873,
+    "recall100": 0.992,
+    "mrr10": 0.909
+  },
+  "nfcorpus": {
+    "ndcg10": 0.325,
+    "recall100": 0.246,
+    "mrr10": 0.528
+  },
+  "scifact": {
+    "ndcg10": 0.672,
+    "recall100": 0.922,
+    "mrr10": 0.631
+  }
+}
