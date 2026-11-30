@@ -38,7 +38,7 @@ Errors: missing root throws `DirectoryNotFoundException`; missing model throws `
 ## Types
 
 ```fsharp
-type SearchMode = Lexical | Semantic | Hybrid
+type SearchMode = Lexical | Semantic | Hybrid | Fuzzy
 type Hit = { Path: string; LineNumber: int; Line: string }   // 1-based
 type ScoredDoc = { File: string; Score: float; Excerpts: Hit list }
 type SearchResult = { Docs: ScoredDoc[]; Truncated: bool }

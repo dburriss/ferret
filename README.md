@@ -54,6 +54,7 @@ ferret "pattern" src            # like rg
 ferret --lex "query terms"      # ranked, BM25
 ferret --sem "a question"       # ranked, by meaning (downloads a small model on first use)
 ferret --hybrid "query"         # both, fused
+ferret --fuz "paymnt"           # ranked, BM25, tolerates typos (--prefix for half-typed words)
 ferret --index --hybrid .       # build the indexes ahead of searching
 ```
 

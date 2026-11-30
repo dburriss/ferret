@@ -14,7 +14,7 @@ ferret [flags] <pattern-or-query> [path...]     # no path = current directory
 - Not supported yet: `--json`, `-e`, `-v`, `-q`, `-A/-B/-C`, `-g`, `--hidden`, `-S`. Fall back to `rg` for those.
 - Ranked flags: `--limit N` (max files, default 100), `--scores` (prefix `[score]`), `--jsonl`, `--no-index` (`--lex` only), `--timings` (phase table on stderr).
 - With a ranked mode the first positional is query terms, not a regex. Terms are OR'd; ranking makes that safe. Each file shows up to 3 matching lines.
-- Usage errors (exit 2): `-i -F -w -l -c` with a ranked mode; ranked-only flags without a ranked mode; `--no-index` with `--sem`/`--hybrid`; combining `--lex/--sem/--hybrid`.
+- Usage errors (exit 2): `-i -F -w -l -c` with a ranked mode; ranked-only flags without a ranked mode; `--no-index` with `--sem`/`--hybrid`; combining `--lex/--sem/--hybrid/--fuz`; `--prefix` without `--fuz`.
 - Exit codes: 0 match, 1 no match, 2 error (missing path, bad regex).
 - Stdin: piped input is searched when no path is given; `-` names stdin.
 - Skipped: hidden files, symlinks, binary files, anything in `.gitignore` (inside a git repo), `.ignore`, `.ferretignore`.

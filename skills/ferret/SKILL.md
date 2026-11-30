@@ -33,11 +33,12 @@ A project that calls `FerretClient` does not need the tool, and the tool does no
 | Exact string, identifier, regex, every match | `ferret PATTERN` (plain, like rg) |
 | Keywords, best files first, no model | `--lex` |
 | A question or vague recall, paraphrases | `--sem` (downloads ~32 MB model on first use) |
+| Names or words that may be misspelt | `--fuz` (`--fuz --prefix` for half-typed words); prints corrections to stderr, no model |
 | Unsure, or natural-language questions | `--hybrid` (best measured quality; needs model + semantic index) |
 
 Why it matters: lexical only matches words that are present; semantic blurs exact terms (a "mock time" query can pull in "timeouts"); hybrid fuses both rankings with RRF. Plain mode never ranks, so for a research question over many docs prefer a ranked mode, which returns the best file first and bounds output.
 
-Library equivalents are `Lexical`, `Semantic` and `Hybrid` (`SearchMode`).
+Library equivalents are `Lexical`, `Semantic`, `Hybrid` and `Fuzzy` (`SearchMode`); `SearchFuzzy` adds prefix matching and returns the corrections.
 
 ## The semantic model
 

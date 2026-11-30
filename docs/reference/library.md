@@ -13,6 +13,7 @@ Implements `IDisposable`. Reuse one instance across searches: it holds the loade
 | `Search(query, limit, mode, ct)` / `Search(query, limit, ct)` | Same, cancellable. |
 | `Search(query, limit)` | Uses `DefaultMode`. |
 | `Search(query)` | `DefaultMode`, limit 10. |
+| `SearchFuzzy(query, limit, prefix) : FuzzyResult` / `SearchFuzzy(query, limit, prefix, ct)` | `Fuzzy` search that also returns the corrections made. With `prefix`, the last query word also matches indexed words that start with it. `Search(query, limit, Fuzzy)` is the same without prefix matching and without the corrections. |
 | `Grep(pattern, MatchOptions) : Hit seq` | Regex search like `rg`. Lazy. A bad pattern throws `ArgumentException`. |
 | `Grep(pattern)` | Case-sensitive regex. |
 | `SearchAsync(query, limit, mode, ct) : Task<SearchResult>` / `SearchAsync(query, limit, ct)` | `Search` on a thread-pool thread. |
@@ -54,16 +55,19 @@ Cancelling the token stops the call with `OperationCanceledException` (a cancell
 ## Types
 
 ```fsharp
-type SearchMode = Lexical | Semantic | Hybrid
+type SearchMode = Lexical | Semantic | Hybrid | Fuzzy
 
 type Hit = { Path: string; LineNumber: int; Line: string }   // LineNumber is 1-based
 type ScoredDoc = { File: string; Score: float; Excerpts: Hit list }
 type SearchResult = { Docs: ScoredDoc[]; Truncated: bool }
+type ExpansionKind = Edit | Prefix
+type Expansion = { Term: string; Matched: string; Distance: int; Kind: ExpansionKind }   // Distance is 0 for Prefix
+type FuzzyResult = { Result: SearchResult; Expansions: Expansion list }
 type MatchOptions = { IgnoreCase: bool; FixedStrings: bool; WordRegexp: bool }
 // MatchOptions.defaults: all false
 ```
 
-Score scales differ by mode: BM25 scores are unbounded and corpus-dependent; semantic scores come from the embedding similarity; hybrid scores are RRF scores (about 0.03 at most).
+`Fuzzy` scores are BM25 scores, with each corrected word scaled by its weight (`1 - distance/length` for an edit, 0.25 for a prefix match). Score scales differ by mode: BM25 scores are unbounded and corpus-dependent; semantic scores come from the embedding similarity; hybrid scores are RRF scores (about 0.03 at most).
 
 ## Telemetry
 
@@ -77,6 +81,7 @@ The library emits one `System.Diagnostics.Activity` per phase on the `Ferret` `A
 | `ferret.read` | `--no-index` |
 | `ferret.embed` | semantic |
 | `ferret.rank`, `ferret.excerpts` | all ranked |
+| `ferret.fuzzy.vocabulary`, `ferret.fuzzy.expand` | fuzzy |
 | `ferret.fuse` | hybrid |
 
 `ferret.index.build` tags: `files.total`, `files.reused`, `files.built`, `tokenize.ms`, `inference.ms`, `tokens`.

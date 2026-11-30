@@ -33,7 +33,7 @@ Status markers match PROJECT.md: **Built**, **Planned** (designed, not built), *
 | `Ferret.Index` | Index entries, the `IIndexStore` port, version check (built per file; searched via `Search.searchIndexed`) | no (ports) |
 | `Ferret.Search` | Orchestration: candidates, filter, rank, limit, excerpts | no (ports) |
 
-**Built:** `Domain`, `Ignore`, `Grep`, `FileSource`, `Text` (tokenizer, stop words, light suffix stemming; `NormaliserVersion`), `Bm25`, `Ranking` (the `Ranker` seam and `Ranking.bm25`), `Search` (per-run `search`, and `searchIndexed` over a persisted index), `Index` (`Entry`, `Snapshot`, `IIndexStore`, `MemoryIndexStore`, `Index.version`), `DiskIndexStore` (binary file, atomic save). `Search.buildIndex` (build without ranking; `IIndexStore.Clear`). **Planned:** the `--status` command and an inverted index. `Ranking.fuse` (RRF). `Ferret.Semantic` (bundled into the `Ferret` package, below) is built.
+**Built:** `Domain`, `Ignore`, `Grep`, `FileSource`, `Text` (tokenizer, stop words, light suffix stemming; `NormaliserVersion`), `Bm25`, `Ranking` (the `Ranker` seam and `Ranking.bm25`), `Fuzzy` (edit distance, vocabulary, term expansion and weighted BM25 for `--fuz`; see [ADR 0005](adr/0005-fuzzy-search.md)), `Search` (per-run `search`, and `searchIndexed` over a persisted index), `Index` (`Entry`, `Snapshot`, `IIndexStore`, `MemoryIndexStore`, `Index.version`), `DiskIndexStore` (binary file, atomic save). `Search.buildIndex` (build without ranking; `IIndexStore.Clear`). **Planned:** the `--status` command and an inverted index. `Ranking.fuse` (RRF). `Ferret.Semantic` (bundled into the `Ferret` package, below) is built.
 
 ### Ports
 
@@ -154,7 +154,7 @@ src/Ferret.Cli/
   Program.fs         entry point, mode selection, dispatch
 ```
 
-**Built:** `Args`, `Deps`, `GrepCli`, `RankedCli` (`--lex`, `--limit` default 100, and `--scores`), `Output` (text only, with an optional `[score]` prefix) and `Program`, with `--version` handled inline in `Program.fs`. `--sem` (with `--index --sem`, `--clean --sem` and `--model download`). `--hybrid` (`RankedCli.runHybrid`; `--index`/`--clean --hybrid` run both maintenance paths). **Planned:** `--status`, `--inspect`, and the table and `--json` renderers. Plain mode supports `-i`, `-F`, `-n`, `-l`, `-c`, `-w`, `-V` and `--debug`.
+**Built:** `Args`, `Deps`, `GrepCli`, `RankedCli` (`--lex`, `--limit` default 100, and `--scores`), `Output` (text only, with an optional `[score]` prefix) and `Program`, with `--version` handled inline in `Program.fs`. `--sem` (with `--index --sem`, `--clean --sem` and `--model download`). `--fuz` and `--prefix` (`RankedCli.runFuzzy`). `--hybrid` (`RankedCli.runHybrid`; `--index`/`--clean --hybrid` run both maintenance paths). **Planned:** `--status`, `--inspect`, and the table and `--json` renderers. Plain mode supports `-i`, `-F`, `-n`, `-l`, `-c`, `-w`, `-V` and `--debug`.
 
 The CLI assembly is `ferret` (`AssemblyName`), and the library's is `Ferret.Client`, so the two cannot collide on case-insensitive file systems. The project and namespace are still `Ferret.Cli`, and the tool package is `Ferret.Tool` with command `ferret` (`ToolCommandName`).
 
