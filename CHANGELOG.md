@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `--fuz`, ranked lexical search that tolerates typos: a query word found in no file stands for the indexed words within a few edits of it. A query whose words are all indexed ranks as `--lex` does. Corrections go to stderr, or into an `expansions` field on every `--jsonl` line. `--prefix` (with `--fuz` only) also lets the last word match indexed words that start with it.
+- `SearchMode.Fuzzy` and `FerretClient.SearchFuzzy(query, limit, prefix)`, which returns a `FuzzyResult`: the ranked files and the corrections made (`Expansion`: term, matched term, edit distance, kind).
+- `eval-relevance.fsx --ranker fuz|fuz-prefix` and an `entities` relevance dataset for identifier, typo and prefix queries.
+
+### Changed
+
+- The tokenizer splits camelCase and PascalCase words and also indexes the pieces, so `PaymentService` finds `PaymentsApi` through `payment`. The whole word is kept, so exact names still match. Existing lexical indexes rebuild on first use, and they grow by up to about a quarter on identifier-heavy code (a few percent on prose).
+
 ## [0.4.0] - 2026-11-07
 
 ### Changed

@@ -298,3 +298,91 @@ let buildIndex (store: Index.IIndexStore) (files: IFileSource) (roots: string li
 /// cancelled run does not touch the saved index.
 let buildIndexWith (ct: CancellationToken) (store: Index.IIndexStore) (files: IFileSource) (roots: string list) : int =
     sync ct store files roots None (fun _ _ -> ()) |> List.length
+
+/// Fuzzy search over every file's entry: expands the query against their vocabulary (see `Fuzzy`),
+/// ranks, and adds excerpts of the lines with any term a query word stands for. Returns the best
+/// `limit` files and the expansions made.
+let private fuzzyOver
+    (files: IFileSource)
+    (query: string)
+    (prefix: bool)
+    (limit: int)
+    (entries: (string * Index.Entry) list)
+    : ScoredDoc list * Expansion list =
+    let tokens = Text.tokenize query
+    if tokens.IsEmpty then
+        [], []
+    else
+        let vocab = phase "ferret.fuzzy.vocabulary" (fun a ->
+            let vocab = Fuzzy.vocabulary (entries |> Seq.map snd)
+            tag a "terms" vocab.Count
+            vocab)
+        let slots, expansions =
+            phase "ferret.fuzzy.expand" (fun a ->
+                let slots, expansions = Fuzzy.expand vocab prefix tokens
+                tag a "expansions" expansions.Length
+                slots, expansions)
+        let top =
+            phase "ferret.rank" (fun a ->
+                tag a "candidates" entries.Length
+                Fuzzy.rank vocab slots entries |> List.truncate limit)
+        let termSet = Fuzzy.terms slots
+        let docs =
+            phase "ferret.excerpts" (fun a ->
+                tag a "files" top.Length
+                top |> List.map (fun doc -> { doc with Excerpts = excerpts files termSet doc.File }))
+        docs, expansions
+
+/// `searchFuzzy`, abandoning the work with `OperationCanceledException` when `ct` is cancelled.
+let searchFuzzyWith
+    (ct: CancellationToken)
+    (files: IFileSource)
+    (roots: string list)
+    (query: string)
+    (prefix: bool)
+    (limit: int)
+    : ScoredDoc list * Expansion list =
+    let paths =
+        phase "ferret.enumerate" (fun a ->
+            let paths = roots |> Seq.collect files.Enumerate |> Seq.distinct |> List.ofSeq
+            tag a "files" paths.Length
+            paths)
+    let entries =
+        phase "ferret.read" (fun a ->
+            let entries =
+                paths
+                |> List.choose (fun path ->
+                    ct.ThrowIfCancellationRequested()
+                    buildEntry files path "" |> Option.map (fun entry -> path, entry))
+            tag a "files" entries.Length
+            entries)
+    ct.ThrowIfCancellationRequested()
+    fuzzyOver files query prefix limit entries
+
+/// Ranks the files under `roots` against `query` like `search`, but a query word that no file
+/// contains stands for the indexed words within its edit budget and, with `prefix`, the last word
+/// also for the words that start with it. Returns the best `limit` files with excerpts and the
+/// expansions made. Reads every file on every call.
+let searchFuzzy (files: IFileSource) (roots: string list) (query: string) (prefix: bool) (limit: int) : ScoredDoc list * Expansion list =
+    searchFuzzyWith CancellationToken.None files roots query prefix limit
+
+/// `searchFuzzyIndexed`, abandoning the work with `OperationCanceledException` when `ct` is
+/// cancelled. A cancelled run does not touch the saved index.
+let searchFuzzyIndexedWith
+    (ct: CancellationToken)
+    (store: Index.IIndexStore)
+    (files: IFileSource)
+    (roots: string list)
+    (query: string)
+    (prefix: bool)
+    (limit: int)
+    : ScoredDoc list * Expansion list =
+    // The whole vocabulary is needed, so every entry is loaded, not just the query's terms.
+    let entries = sync ct store files roots None (fun path entry -> path, entry)
+    ct.ThrowIfCancellationRequested()
+    fuzzyOver files query prefix limit entries
+
+/// Same results as `searchFuzzy`, but reads only files that are new or changed since the last run
+/// and keeps what it learned in `store` (see `sync`).
+let searchFuzzyIndexed (store: Index.IIndexStore) (files: IFileSource) (roots: string list) (query: string) (prefix: bool) (limit: int) : ScoredDoc list * Expansion list =
+    searchFuzzyIndexedWith CancellationToken.None store files roots query prefix limit

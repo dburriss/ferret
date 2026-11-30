@@ -54,12 +54,15 @@ let private toRankedArgs (mode: string) (r: ParseResults<FerretArgs>) (afterSepa
               Scores = r.Contains Scores
               Jsonl = r.Contains Jsonl
               NoIndex = r.Contains No_Index
+              Prefix = r.Contains Prefix
               Timings = r.Contains Timings }
 
 /// Maintenance arguments, or a usage error. They take paths only: no pattern and no search flags.
 let private toMaintenanceArgs (r: ParseResults<FerretArgs>) (afterSeparator: string list) =
     let conflicting =
         [ r.Contains Lex, "--lex"
+          r.Contains Fuz, "--fuz"
+          r.Contains Prefix, "--prefix"
           r.Contains Model, "--model"
           r.Contains No_Index, "--no-index"
           r.Contains Limit, "--limit"
@@ -102,8 +105,11 @@ let main argv =
         | None ->
             match parsed with
             | VersionCmd() -> version ()
-            | _ when [ parsed.Contains Lex; parsed.Contains Sem; parsed.Contains Hybrid ] |> List.filter id |> List.length > 1 ->
-                eprintfn "ferret: --lex, --sem and --hybrid cannot be used together"
+            | _ when [ parsed.Contains Lex; parsed.Contains Sem; parsed.Contains Hybrid; parsed.Contains Fuz ] |> List.filter id |> List.length > 1 ->
+                eprintfn "ferret: --lex, --sem, --hybrid and --fuz cannot be used together"
+                2
+            | _ when parsed.Contains Prefix && not (parsed.Contains Fuz) ->
+                eprintfn "ferret: --prefix requires --fuz"
                 2
             | _ when parsed.Contains Model ->
                 match parsed.GetResult Model with
@@ -136,6 +142,12 @@ let main argv =
                 | Error message ->
                     eprintfn "ferret: %s" message
                     2
+            | _ when parsed.Contains Fuz ->
+                match toRankedArgs "--fuz" parsed afterSeparator with
+                | Ok cmd -> RankedCli.runFuzzy (AdapterDeps.create isDebug) cmd
+                | Error message ->
+                    eprintfn "ferret: %s" message
+                    2
             | _ when parsed.Contains Sem ->
                 if parsed.Contains No_Index then
                     eprintfn "ferret: --no-index cannot be used with --sem"
@@ -157,19 +169,19 @@ let main argv =
                         eprintfn "ferret: %s" message
                         2
             | _ when parsed.Contains Limit ->
-                eprintfn "ferret: --limit requires --lex, --sem or --hybrid"
+                eprintfn "ferret: --limit requires --lex, --sem, --hybrid or --fuz"
                 2
             | _ when parsed.Contains Scores ->
-                eprintfn "ferret: --scores requires --lex, --sem or --hybrid"
+                eprintfn "ferret: --scores requires --lex, --sem, --hybrid or --fuz"
                 2
             | _ when parsed.Contains Jsonl ->
-                eprintfn "ferret: --jsonl requires --lex, --sem or --hybrid"
+                eprintfn "ferret: --jsonl requires --lex, --sem, --hybrid or --fuz"
                 2
             | _ when parsed.Contains No_Index ->
-                eprintfn "ferret: --no-index requires --lex, --sem or --hybrid"
+                eprintfn "ferret: --no-index requires --lex, --sem, --hybrid or --fuz"
                 2
             | _ when parsed.Contains Timings ->
-                eprintfn "ferret: --timings requires --lex, --sem or --hybrid"
+                eprintfn "ferret: --timings requires --lex, --sem, --hybrid or --fuz"
                 2
             | _ ->
                 match toGrepArgs parsed afterSeparator with

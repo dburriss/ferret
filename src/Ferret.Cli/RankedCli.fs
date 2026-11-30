@@ -14,6 +14,7 @@ type RankedArgs =
       Scores: bool
       Jsonl: bool
       NoIndex: bool
+      Prefix: bool
       Timings: bool }
 
 /// Collects every finished "Ferret" activity until disposed.
@@ -41,7 +42,7 @@ let private writeTimings (w: TextWriter) (phases: Activity seq) =
 
 /// Reports missing roots, runs `search` over the rest, prints the results and, with `--timings`, the
 /// phases. Returns the exit code: 0 on results, 1 on none, 2 on error.
-let private runWith (deps: AdapterDeps) (args: RankedArgs) (search: string list -> SearchResult) : int =
+let private runWith (deps: AdapterDeps) (args: RankedArgs) (search: string list -> SearchResult * Expansion list) : int =
     let roots = if args.Paths.IsEmpty then [ "" ] else args.Paths
     let missing = roots |> List.filter (fun r -> deps.Files.Kind r = Missing)
     for root in missing do
@@ -49,11 +50,13 @@ let private runWith (deps: AdapterDeps) (args: RankedArgs) (search: string list 
     let searchRoots = roots |> List.except missing
     let finished = ResizeArray<Activity>()
     use listener = if args.Timings then listen finished else null
-    let results = (search searchRoots).Docs
+    let found, expansions = search searchRoots
+    let results = found.Docs
     if args.Jsonl then
-        Output.writeRankedJsonl deps.Out results
+        Output.writeRankedJsonl deps.Out expansions results
     else
         Output.writeRanked deps.Out args.Scores results
+        Output.writeExpansions deps.Err expansions
     deps.Out.Flush()
     if args.Timings then writeTimings deps.Err finished
 
@@ -65,7 +68,7 @@ let private runWith (deps: AdapterDeps) (args: RankedArgs) (search: string list 
 let private runMode (deps: AdapterDeps) (args: RankedArgs) (mode: SearchMode) : int =
     runWith deps args (fun searchRoots ->
         use ferret = AdapterDeps.client deps searchRoots (not args.NoIndex)
-        ferret.Search(args.Query, args.Limit, mode, AdapterDeps.cancelToken ()))
+        ferret.Search(args.Query, args.Limit, mode, AdapterDeps.cancelToken ()), [])
 
 /// Ranked lexical search (`--lex`).
 let run (deps: AdapterDeps) (args: RankedArgs) : int = runMode deps args Lexical
@@ -75,6 +78,15 @@ let runSemantic (deps: AdapterDeps) (args: RankedArgs) : int = runMode deps args
 
 /// Ranked hybrid search (`--hybrid`): the BM25 and semantic top files fused with reciprocal rank fusion.
 let runHybrid (deps: AdapterDeps) (args: RankedArgs) : int = runMode deps args Hybrid
+
+/// Ranked fuzzy search (`--fuz`): lexical search where a query word found in no file stands for the indexed words
+/// within a few edits of it. `Prefix` also lets the last word match the words that start with it. The corrections go
+/// to stderr, or, with `--jsonl`, into every line.
+let runFuzzy (deps: AdapterDeps) (args: RankedArgs) : int =
+    runWith deps args (fun searchRoots ->
+        use ferret = AdapterDeps.client deps searchRoots (not args.NoIndex)
+        let fuzzy = ferret.SearchFuzzy(args.Query, args.Limit, args.Prefix, AdapterDeps.cancelToken ())
+        fuzzy.Result, fuzzy.Expansions)
 
 /// Downloads the semantic model into the cache so `--sem` can later run offline.
 let downloadModel (deps: AdapterDeps) : int =

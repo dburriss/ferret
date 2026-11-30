@@ -277,6 +277,7 @@ let private ranked query paths limit : RankedCli.RankedArgs =
       Scores = false
       Jsonl = false
       NoIndex = false
+      Prefix = false
       Timings = false }
 
 let private runRanked (args: RankedCli.RankedArgs) =
@@ -290,6 +291,19 @@ let private runRanked (args: RankedCli.RankedArgs) =
           StdinIsReadable = false
           IsDebug = false }
     let code = RankedCli.run deps args
+    code, out.ToString().Replace("\r\n", "\n"), err.ToString().Replace("\r\n", "\n")
+
+let private runFuzzyRanked (args: RankedCli.RankedArgs) =
+    let out = new StringWriter()
+    let err = new StringWriter()
+    let deps =
+        { Files = withStdin []
+          Index = (let store = Ferret.Index.MemoryIndexStore() in fun _ -> store :> Ferret.Index.IIndexStore)
+          Out = out
+          Err = err
+          StdinIsReadable = false
+          IsDebug = false }
+    let code = RankedCli.runFuzzy deps args
     code, out.ToString().Replace("\r\n", "\n"), err.ToString().Replace("\r\n", "\n")
 
 let private rankedTree =
@@ -468,3 +482,59 @@ let ``index with a missing path reports it and exits 2`` () =
     let code, _, err = runMaintenance { Index = true; Clean = false; Paths = [ "does-not-exist" ] } store
     Assert.Equal(2, code)
     Assert.Contains("does-not-exist: No such file or directory", err)
+
+[<Fact>]
+let ``fuz finds a misspelt word and reports the correction on stderr`` () =
+    withTree rankedTree (fun d ->
+        let code, out, err = runFuzzyRanked (ranked "aple" [ d ] 100)
+        Assert.Equal(0, code)
+        Assert.Equal(lines [ $"{d}/many.txt:1:apple apple apple"; $"{d}/once.txt:1:apple" ], out)
+        Assert.Equal("ferret: aple -> apple\n", err))
+
+[<Fact>]
+let ``fuz with only indexed words prints no corrections and matches lex`` () =
+    withTree rankedTree (fun d ->
+        let _, lexical, _ = runRanked (ranked "apple" [ d ] 100)
+        let code, fuzzy, err = runFuzzyRanked (ranked "apple" [ d ] 100)
+        Assert.Equal(0, code)
+        Assert.Equal(lexical, fuzzy)
+        Assert.Equal("", err))
+
+[<Fact>]
+let ``fuz with nothing close exits 1`` () =
+    withTree rankedTree (fun d ->
+        let code, out, err = runFuzzyRanked (ranked "zzzzzz" [ d ] 100)
+        Assert.Equal(1, code)
+        Assert.Equal("", out)
+        Assert.Equal("", err))
+
+[<Fact>]
+let ``fuz prefix matches the start of the last word and marks it`` () =
+    withTree rankedTree (fun d ->
+        let _, without, _ = runFuzzyRanked (ranked "bana" [ d ] 100)
+        Assert.Equal("", without)
+        let code, out, err = runFuzzyRanked { ranked "bana" [ d ] 100 with Prefix = true }
+        Assert.Equal(0, code)
+        Assert.Equal(lines [ $"{d}/many.txt:2:banana" ], out)
+        Assert.Equal("ferret: bana -> banana*\n", err))
+
+[<Fact>]
+let ``fuz jsonl carries the corrections in every line and keeps stderr quiet`` () =
+    withTree rankedTree (fun d ->
+        let _, out, err = runFuzzyRanked { ranked "aple" [ d ] 100 with Jsonl = true }
+        Assert.Equal("", err)
+        let objs = parseJsonl out
+        Assert.Equal(2, objs.Length)
+        for o in objs do
+            let e = o.GetProperty("expansions").[0]
+            Assert.Equal("aple", e.GetProperty("term").GetString())
+            Assert.Equal("apple", e.GetProperty("matched").GetString())
+            Assert.Equal(1, e.GetProperty("distance").GetInt32())
+            Assert.Equal("edit", e.GetProperty("kind").GetString()))
+
+[<Fact>]
+let ``fuz jsonl has no expansions field when nothing was corrected`` () =
+    withTree rankedTree (fun d ->
+        let _, out, _ = runFuzzyRanked { ranked "apple" [ d ] 100 with Jsonl = true }
+        for o in parseJsonl out do
+            Assert.False(o.TryGetProperty("expansions") |> fst))

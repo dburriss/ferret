@@ -17,6 +17,10 @@ type SearchMode =
     | Semantic
     /// BM25 and semantic rankings fused with reciprocal rank fusion.
     | Hybrid
+    /// BM25 where a query word that is in no file stands for the indexed words within a few edits of it, so typos still
+    /// match. A query whose words are all indexed ranks exactly as `Lexical`. See `SearchFuzzy` for prefix matching and the
+    /// corrections made.
+    | Fuzzy
 
 /// Settings for a `FerretClient`. Every property has a default, so `FerretOptions()` is enough.
 [<AllowNullLiteral>]
@@ -92,6 +96,12 @@ type FerretClient(options: FerretOptions, files: IFileSource, index: IIndexStore
         else
             Search.searchWith ct Ranking.bm25 files (checkedRoots ()) query limit
 
+    let fuzzy (ct: CancellationToken) (query: string) (prefix: bool) (limit: int) =
+        if options.UseIndex then
+            Search.searchFuzzyIndexedWith ct index files (checkedRoots ()) query prefix limit
+        else
+            Search.searchFuzzyWith ct files (checkedRoots ()) query prefix limit
+
     let clearLexical () =
         index.Clear()
         DiskIndexStore.clearAll cacheDir
@@ -161,12 +171,28 @@ type FerretClient(options: FerretOptions, files: IFileSource, index: IIndexStore
         let wanted = limit + 1
         match mode with
         | Lexical -> lexical ct query wanted
+        | Fuzzy -> fuzzy ct query false wanted |> fst
         | Semantic -> semantic ct query wanted
         | Hybrid ->
             let depth = HybridSearch.ArmDepth
             let lexicalHits = lexical ct query depth
             HybridSearch.fuse HybridSearch.DefaultK 1.0 1.0 wanted lexicalHits (semantic ct query depth)
         |> Ranking.bound limit
+
+    /// Fuzzy search (`SearchMode.Fuzzy`) that also reports the corrections it made: for each query word that is in no
+    /// file, the indexed words it stood for, and their edit distance. With `prefix`, the last query word also matches
+    /// the indexed words that start with it (at least 3 characters), whether or not the word itself is indexed, so a
+    /// half-typed `paym` finds `payment`. Loads the whole index, not just the query's terms. Cancelling `ct` stops it
+    /// with `OperationCanceledException`; a cancelled run leaves the saved indexes as they were.
+    member _.SearchFuzzy(query: string, limit: int, prefix: bool, ct: CancellationToken) : FuzzyResult =
+        if limit < 1 then invalidArg (nameof limit) "limit must be at least 1"
+        let docs, expansions = fuzzy ct query prefix (limit + 1)
+        { Result = Ranking.bound limit docs
+          Expansions = expansions }
+
+    /// `SearchFuzzy` that cannot be cancelled.
+    member this.SearchFuzzy(query: string, limit: int, prefix: bool) : FuzzyResult =
+        this.SearchFuzzy(query, limit, prefix, CancellationToken.None)
 
     /// `Search` that cannot be cancelled.
     member this.Search(query: string, limit: int, mode: SearchMode) : SearchResult =
@@ -192,14 +218,15 @@ type FerretClient(options: FerretOptions, files: IFileSource, index: IIndexStore
         this.SearchAsync(query, limit, options.DefaultMode, ct)
 
     /// Builds or updates the index for `mode` without searching, so the first search is fast. `Hybrid` builds
-    /// both. Returns the number of files indexed (for `Hybrid`, in the lexical index). Cancelling `ct` stops
+    /// both; `Fuzzy` uses the lexical index. Returns the number of files indexed (for `Hybrid`, in the lexical index). Cancelling `ct` stops
     /// it with `OperationCanceledException`; a cancelled run leaves the saved indexes as they were.
     member _.BuildIndex(mode: SearchMode, ct: CancellationToken) : int =
         let roots = checkedRoots ()
         let lexicalCount () = Search.buildIndexWith ct index files roots
         let semanticCount () = roots |> List.sumBy (SemanticSearch.buildWith ct cacheDir embedder progress files)
         match mode with
-        | Lexical -> lexicalCount ()
+        | Lexical
+        | Fuzzy -> lexicalCount ()
         | Semantic -> semanticCount ()
         | Hybrid ->
             let count = lexicalCount ()
@@ -220,10 +247,11 @@ type FerretClient(options: FerretOptions, files: IFileSource, index: IIndexStore
     /// `BuildIndexAsync` in the default mode.
     member this.BuildIndexAsync(ct: CancellationToken) : Task<int> = this.BuildIndexAsync(options.DefaultMode, ct)
 
-    /// Deletes the persisted indexes for `mode` (`Hybrid` deletes both). The model stays.
+    /// Deletes the persisted indexes for `mode` (`Hybrid` deletes both; `Fuzzy` uses the lexical index). The model stays.
     member _.Clean(mode: SearchMode) : unit =
         match mode with
-        | Lexical -> clearLexical ()
+        | Lexical
+        | Fuzzy -> clearLexical ()
         | Semantic -> VectorStore.clear cacheDir
         | Hybrid ->
             clearLexical ()

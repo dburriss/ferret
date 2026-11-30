@@ -18,6 +18,7 @@
     <Compile Include="DiskIndexStore.fs" />
     <Compile Include="Bm25.fs" />
     <Compile Include="Ranking.fs" />
+    <Compile Include="Fuzzy.fs" />
     <Compile Include="Search.fs" />
   </ItemGroup>
 

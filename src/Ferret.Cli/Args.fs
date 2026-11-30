@@ -17,6 +17,8 @@ type FerretArgs =
     | Lex
     | Sem
     | Hybrid
+    | Fuz
+    | Prefix
     | Model of action: string
     | Limit of count: int
     | Scores
@@ -41,12 +43,14 @@ type FerretArgs =
             | Lex -> "ranked lexical (BM25) search: the first positional is the query terms, not a regex."
             | Sem -> "ranked semantic (embedding) search: the first positional is the query. Downloads the model on first use and builds the index as needed."
             | Hybrid -> "ranked hybrid search: BM25 and semantic rankings fused with reciprocal rank fusion. The first positional is the query. Needs the semantic model and index; opt-in."
+            | Fuz -> "ranked lexical search that tolerates typos: a query word found in no file stands for the indexed words within a few edits of it. The first positional is the query terms. Corrections are printed to stderr."
+            | Prefix -> "with --fuz, also match indexed words that start with the last query word (at least 3 characters), for half-typed words."
             | Model _ -> "`download` fetches the semantic model into the cache so --sem can run offline. FERRET_MODEL_DIR points at an existing model."
-            | Limit _ -> "with --lex, --sem or --hybrid, the maximum number of files to return (default: 100)."
-            | Scores -> "with --lex, --sem or --hybrid, prefix each result line with its relevance score."
-            | Jsonl -> "with --lex, --sem or --hybrid, print one JSON object per result line (file, line, score, text)."
-            | No_Index -> "with --lex, ignore the persisted index and read every file."
-            | Timings -> "with --lex, --sem or --hybrid, print the time spent in each phase to stderr."
+            | Limit _ -> "with --lex, --sem, --hybrid or --fuz, the maximum number of files to return (default: 100)."
+            | Scores -> "with --lex, --sem, --hybrid or --fuz, prefix each result line with its relevance score."
+            | Jsonl -> "with --lex, --sem, --hybrid or --fuz, print one JSON object per result line (file, line, score, text; with --fuz also expansions)."
+            | No_Index -> "with --lex or --fuz, ignore the persisted index and read every file."
+            | Timings -> "with --lex, --sem, --hybrid or --fuz, print the time spent in each phase to stderr."
             | Debug -> "print stack traces for unexpected errors."
 
 let private clusterable = set "inlcwF"

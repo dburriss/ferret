@@ -48,3 +48,24 @@ type ScoredDoc =
 
 /// The ranked files for a query, best first, and whether more files ranked than the limit allowed.
 type SearchResult = { Docs: ScoredDoc[]; Truncated: bool }
+
+/// Why a fuzzy search replaced a query term with an indexed one.
+[<RequireQualifiedAccess>]
+type ExpansionKind =
+    /// Within the edit budget of a query term that is not in the index.
+    | Edit
+    /// Starts with the last query term (`--prefix`).
+    | Prefix
+
+/// One query term standing in for an indexed term in a fuzzy search. `Distance` is the edit distance;
+/// 0 for a prefix match.
+type Expansion =
+    { Term: string
+      Matched: string
+      Distance: int
+      Kind: ExpansionKind }
+
+/// A fuzzy search: the ranked files and the corrections made to find them.
+type FuzzyResult =
+    { Result: SearchResult
+      Expansions: Expansion list }
