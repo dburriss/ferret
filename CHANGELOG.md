@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-11-30
+
 ### Added
 
 - `--fuz`, ranked lexical search that tolerates typos: a query word found in no file stands for the indexed words within a few edits of it. A query whose words are all indexed ranks as `--lex` does. Corrections go to stderr, or into an `expansions` field on every `--jsonl` line. `--prefix` (with `--fuz` only) also lets the last word match indexed words that start with it.
