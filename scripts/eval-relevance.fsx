@@ -1,7 +1,7 @@
 // Runs Ferret's BM25 over fetched BEIR datasets and the F# docs set and prints nDCG@10, recall@100 and MRR@10.
 // Compares against benchmarks/relevance-baseline.json and exits 1 if nDCG@10 drops by more than the tolerance.
 // Build first: dotnet build -c Release src/Ferret.Semantic
-// Usage: dotnet fsi scripts/eval-relevance.fsx [scifact|nfcorpus|fsharp-docs ...] [--update] [--no-parity] [--ranker lex|sem|hybrid] [--rrf-k N] [--rrf-w LEX:SEM]
+// Usage: dotnet fsi scripts/eval-relevance.fsx [scifact|nfcorpus|fsharp-docs|entities ...] [--update] [--no-parity] [--ranker lex|sem|hybrid] [--rrf-k N] [--rrf-w LEX:SEM]
 //   no dataset: run all. --update: write the measured scores as the new baseline.
 //   --ranker sem: semantic search instead of BM25 (downloads the model on first use and embeds every document, so
 //   fsharp-docs takes about a minute and SciFact/NFCorpus much longer). It has its own baseline file
@@ -71,7 +71,7 @@ let requested =
     |> List.filter (fun a -> a <> "--update" && a <> "--no-parity")
     |> List.filter (fun a -> not (List.contains a [ "--ranker"; "--rrf-k"; "--rrf-w" ]) && not (List.contains a flagValues))
 let fullRun = requested.IsEmpty
-let names = if fullRun then [ "scifact"; "nfcorpus"; "fsharp-docs" ] else requested
+let names = if fullRun then [ "scifact"; "nfcorpus"; "fsharp-docs"; "entities" ] else requested
 
 type Scores = { ndcg: float; recall: float; mrr: float }
 
@@ -128,11 +128,10 @@ let loadBeir name =
         |> Map.map (fun _ rows -> rows |> Array.map (fun p -> p[1], int p[2]) |> Map.ofArray)
       docId = Path.GetFileNameWithoutExtension }
 
-// Hand-written queries over the F# docs; labels are paths relative to docs/fsharp, graded 1-2.
-let loadFsharpDocs () =
-    let docs = Path.Combine(root, "corpus", "fsharp-docs", "repo", "docs", "fsharp")
-    if not (Directory.Exists docs) then failwith $"{docs} not found, run scripts/fetch-fsharp-docs.fsx"
-    let qs = Path.Combine(root, "tests", "corpus", "relevance", "fsharp-docs", "queries.json")
+// Hand-written queries over a docs folder; labels are paths relative to it, graded 1-2.
+let loadLabelled (docs: string) (name: string) =
+    if not (Directory.Exists docs) then failwith $"{docs} not found"
+    let qs = Path.Combine(root, "tests", "corpus", "relevance", name, "queries.json")
     use doc = JsonDocument.Parse(File.ReadAllText qs)
     let items = [| for q in doc.RootElement.EnumerateArray() -> q |]
     let rel (q: JsonElement) =
@@ -144,6 +143,13 @@ let loadFsharpDocs () =
       queries = items |> Array.map (fun q -> q.GetProperty("id").GetString(), q.GetProperty("query").GetString(), q.GetProperty("type").GetString())
       qrels = items |> Array.map (fun q -> q.GetProperty("id").GetString(), rel q) |> Map.ofArray
       docId = fun f -> Path.GetRelativePath(docs, f).Replace('\\', '/') }
+
+let loadFsharpDocs () =
+    loadLabelled (Path.Combine(root, "corpus", "fsharp-docs", "repo", "docs", "fsharp")) "fsharp-docs"
+
+// Checked in: a synthetic catalogue of service names, to test identifier and typo queries. Needs no fetch.
+let loadEntities () =
+    loadLabelled (Path.Combine(root, "tests", "corpus", "relevance", "entities", "docs")) "entities"
 
 /// Parity failures across all datasets, as readable lines.
 let parityFailures = ResizeArray<string>()
@@ -181,7 +187,11 @@ let rank (store: Index.MemoryIndexStore) (text: string) docs =
         Search.search Ranking.bm25 files [ docs ] text 100
 
 let evaluate name =
-    let ds = if name = "fsharp-docs" then loadFsharpDocs () else loadBeir name
+    let ds =
+        match name with
+        | "fsharp-docs" -> loadFsharpDocs ()
+        | "entities" -> loadEntities ()
+        | _ -> loadBeir name
     let sw = Diagnostics.Stopwatch.StartNew()
     let perRun = Diagnostics.Stopwatch()
     let viaIndex = Diagnostics.Stopwatch()

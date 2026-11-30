@@ -1,4 +1,9 @@
 {
+  "entities": {
+    "ndcg10": 0.481,
+    "recall100": 0.529,
+    "mrr10": 0.469
+  },
   "fsharp-docs": {
     "ndcg10": 0.863,
     "recall100": 0.992,

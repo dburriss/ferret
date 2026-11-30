@@ -1,0 +1,291 @@
+[
+ {
+  "id": "q01",
+  "type": "exact",
+  "query": "PaymentsApi",
+  "relevant": {
+   "PaymentsApi.md": 2
+  }
+ },
+ {
+  "id": "q02",
+  "type": "exact",
+  "query": "FraudCheck",
+  "relevant": {
+   "FraudCheck.md": 2
+  }
+ },
+ {
+  "id": "q03",
+  "type": "exact",
+  "query": "CarrierGateway",
+  "relevant": {
+   "CarrierGateway.md": 2
+  }
+ },
+ {
+  "id": "q04",
+  "type": "exact",
+  "query": "SKULookup",
+  "relevant": {
+   "SKULookup.md": 2
+  }
+ },
+ {
+  "id": "q05",
+  "type": "exact",
+  "query": "OAuthProxy",
+  "relevant": {
+   "OAuthProxy.md": 2
+  }
+ },
+ {
+  "id": "q06",
+  "type": "exact",
+  "query": "ReviewModerator",
+  "relevant": {
+   "ReviewModerator.md": 2
+  }
+ },
+ {
+  "id": "q07",
+  "type": "compound",
+  "query": "PaymentService",
+  "relevant": {
+   "PaymentsApi.md": 2,
+   "PaymentGateway.md": 2
+  }
+ },
+ {
+  "id": "q08",
+  "type": "compound",
+  "query": "OrderStatusTracker",
+  "relevant": {
+   "OrderTracker.md": 2,
+   "OrderManager.md": 1
+  }
+ },
+ {
+  "id": "q09",
+  "type": "compound",
+  "query": "InvoiceBuilder",
+  "relevant": {
+   "InvoiceGenerator.md": 2
+  }
+ },
+ {
+  "id": "q10",
+  "type": "compound",
+  "query": "UserProfileApi",
+  "relevant": {
+   "CustomerProfileService.md": 2
+  }
+ },
+ {
+  "id": "q11",
+  "type": "compound",
+  "query": "ProductPriceService",
+  "relevant": {
+   "PriceEngine.md": 2,
+   "ProductCatalogApi.md": 1
+  }
+ },
+ {
+  "id": "q12",
+  "type": "compound",
+  "query": "DeliverySlotService",
+  "relevant": {
+   "DeliverySlotApi.md": 2
+  }
+ },
+ {
+  "id": "q13",
+  "type": "compound",
+  "query": "FraudScorer",
+  "relevant": {
+   "FraudCheck.md": 2,
+   "FraudModel.md": 1
+  }
+ },
+ {
+  "id": "q14",
+  "type": "compound",
+  "query": "EmailNotifier",
+  "relevant": {
+   "EmailSender.md": 2,
+   "PushNotifier.md": 1
+  }
+ },
+ {
+  "id": "q15",
+  "type": "compound",
+  "query": "RefundService",
+  "relevant": {
+   "RefundProcessor.md": 2
+  }
+ },
+ {
+  "id": "q16",
+  "type": "compound",
+  "query": "StockLevelApi",
+  "relevant": {
+   "StockLevels.md": 2
+  }
+ },
+ {
+  "id": "q17",
+  "type": "parts",
+  "query": "payments api",
+  "relevant": {
+   "PaymentsApi.md": 2
+  }
+ },
+ {
+  "id": "q18",
+  "type": "parts",
+  "query": "fraud check",
+  "relevant": {
+   "FraudCheck.md": 2,
+   "FraudModel.md": 1
+  }
+ },
+ {
+  "id": "q19",
+  "type": "parts",
+  "query": "order tracker",
+  "relevant": {
+   "OrderTracker.md": 2
+  }
+ },
+ {
+  "id": "q20",
+  "type": "parts",
+  "query": "sku lookup",
+  "relevant": {
+   "SKULookup.md": 2
+  }
+ },
+ {
+  "id": "q21",
+  "type": "parts",
+  "query": "warehouse router",
+  "relevant": {
+   "WarehouseRouter.md": 2
+  }
+ },
+ {
+  "id": "q22",
+  "type": "parts",
+  "query": "product catalog api",
+  "relevant": {
+   "ProductCatalogApi.md": 2
+  }
+ },
+ {
+  "id": "q23",
+  "type": "parts",
+  "query": "review moderator",
+  "relevant": {
+   "ReviewModerator.md": 2
+  }
+ },
+ {
+  "id": "q24",
+  "type": "parts",
+  "query": "delivery slot",
+  "relevant": {
+   "DeliverySlotApi.md": 2
+  }
+ },
+ {
+  "id": "q25",
+  "type": "parts",
+  "query": "email sender",
+  "relevant": {
+   "EmailSender.md": 2
+  }
+ },
+ {
+  "id": "q26",
+  "type": "parts",
+  "query": "oauth proxy",
+  "relevant": {
+   "OAuthProxy.md": 2
+  }
+ },
+ {
+  "id": "q27",
+  "type": "typo",
+  "query": "paymnt",
+  "relevant": {
+   "PaymentsApi.md": 2,
+   "PaymentGateway.md": 2
+  }
+ },
+ {
+  "id": "q28",
+  "type": "typo",
+  "query": "fruad check",
+  "relevant": {
+   "FraudCheck.md": 2
+  }
+ },
+ {
+  "id": "q29",
+  "type": "typo",
+  "query": "inovice",
+  "relevant": {
+   "InvoiceGenerator.md": 2
+  }
+ },
+ {
+  "id": "q30",
+  "type": "typo",
+  "query": "warehose router",
+  "relevant": {
+   "WarehouseRouter.md": 2
+  }
+ },
+ {
+  "id": "q31",
+  "type": "typo",
+  "query": "chargbak monitor",
+  "relevant": {
+   "ChargebackMonitor.md": 2
+  }
+ },
+ {
+  "id": "q32",
+  "type": "vocab",
+  "query": "block dodgy orders",
+  "relevant": {
+   "FraudCheck.md": 2,
+   "FraudModel.md": 1
+  }
+ },
+ {
+  "id": "q33",
+  "type": "vocab",
+  "query": "tell customer parcel is late",
+  "relevant": {
+   "OrderTracker.md": 2,
+   "CarrierGateway.md": 1
+  }
+ },
+ {
+  "id": "q34",
+  "type": "vocab",
+  "query": "money back to customer",
+  "relevant": {
+   "RefundProcessor.md": 2
+  }
+ },
+ {
+  "id": "q35",
+  "type": "vocab",
+  "query": "stop fake reviews",
+  "relevant": {
+   "ReviewModerator.md": 2
+  }
+ }
+]
